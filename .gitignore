@@ -1,0 +1,12 @@
+# Рабочие копии и черновики
+v[0-9]*/
+drafts/
+.claude/
+scene.js
+/assets/atollis-scene.webp
+/assets/fonts/OFL.txt
+/assets/fonts/pt-serif-italic-cyrillic.woff2
+/assets/fonts/pt-serif-italic-latin.woff2
+/assets/fonts/pt-serif-normal-cyrillic.woff2
+/assets/fonts/pt-serif-normal-latin.woff2
+/assets/sheremetyevo.webp
