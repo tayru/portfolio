@@ -292,10 +292,6 @@ p, li, dd { text-wrap: pretty; }
 .more summary::-webkit-details-marker { display: none; }
 .more summary:hover { border-color: var(--muted); }
 .more[open] summary { margin-bottom: 1rem; color: var(--muted); }
-.technostar-architecture summary { gap: .8rem; }
-.technostar-architecture summary::after { content: ""; width: .45rem; height: .45rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
-.technostar-architecture[open] summary::after { transform: rotate(225deg); }
-.technostar-architecture .arch { margin-top: .15rem; }
 
 /* Проекты */
 .projects > li { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: .35rem 2rem; padding-block: 1rem; border-top: 1px solid var(--line); align-items: baseline; }

@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261129-22">
+  <link rel="stylesheet" href="style.css?v=20261129-23">
   <script src="contact.js?v=1" defer></script>
   <!-- shared-assets:end -->
   <link rel="stylesheet" href="flight.css?v=20261129-20">
@@ -163,38 +163,35 @@
           </div>
         </div>
 
-        <details class="more technostar-architecture">
-          <summary>Схема работы вики и OCR</summary>
-          <figure class="arch" aria-label="Схема: как устроены поиск по базе знаний и распознавание документов">
-            <div class="arch-lane">
-              <p class="arch-lane-name">путь индексации</p>
-              <ol class="arch-flow">
-                <li class="node"><span class="node-kind">источник</span><b>Вики и&nbsp;регламенты</b><span class="node-sub">документы компании</span></li>
-                <li class="node"><span class="node-kind">подготовка</span><b>Нарезка на&nbsp;фрагменты</b><span class="node-sub">с&nbsp;привязкой к&nbsp;разделу</span></li>
-                <li class="node"><span class="node-kind">хранилище</span><b class="c-ai">Векторный индекс</b><span class="node-sub">поиск по&nbsp;смыслу</span></li>
-              </ol>
-            </div>
-            <div class="arch-lane">
-              <p class="arch-lane-name">путь ответа</p>
-              <ol class="arch-flow">
-                <li class="node"><span class="node-kind">вход</span><b>Вопрос сотрудника</b><span class="node-sub">в&nbsp;CRM</span></li>
-                <li class="node"><span class="node-kind">поиск</span><b>Подходящие фрагменты</b><span class="node-sub">с&nbsp;оценкой релевантности</span></li>
-                <li class="node"><span class="node-kind">модель</span><b class="c-ai">Языковая модель</b><span class="node-sub">собирает ответ</span></li>
-                <li class="node"><span class="node-kind">выход</span><b>Ответ со&nbsp;ссылками</b><span class="node-sub">источник виден</span></li>
-              </ol>
-            </div>
-            <div class="arch-lane">
-              <p class="arch-lane-name">путь документа</p>
-              <ol class="arch-flow">
-                <li class="node"><span class="node-kind">вход</span><b>Скан или фото</b><span class="node-sub">входящий документ</span></li>
-                <li class="node"><span class="node-kind">распознавание</span><b class="c-ai">Поля и&nbsp;уверенность</b><span class="node-sub">OCR + LLM</span></li>
-                <li class="node"><span class="node-kind">контроль</span><b class="c-human">Проверка сотрудником</b><span class="node-sub">если уверенность низкая</span></li>
-                <li class="node"><span class="node-kind">выход</span><b>Карточка в&nbsp;CRM</b><span class="node-sub">без&nbsp;ручного ввода</span></li>
-              </ol>
-            </div>
-            <figcaption><span>AI-шаг</span><span class="k-human">решение за&nbsp;человеком</span><em>Общая схема подхода, не&nbsp;описание реальной системы.</em></figcaption>
-          </figure>
-        </details>
+        <figure class="arch" aria-label="Схема: как устроены поиск по базе знаний и распознавание документов">
+          <div class="arch-lane">
+            <p class="arch-lane-name">путь индексации</p>
+            <ol class="arch-flow">
+              <li class="node"><span class="node-kind">источник</span><b>Вики и&nbsp;регламенты</b><span class="node-sub">документы компании</span></li>
+              <li class="node"><span class="node-kind">подготовка</span><b>Нарезка на&nbsp;фрагменты</b><span class="node-sub">с&nbsp;привязкой к&nbsp;разделу</span></li>
+              <li class="node"><span class="node-kind">хранилище</span><b class="c-ai">Векторный индекс</b><span class="node-sub">поиск по&nbsp;смыслу</span></li>
+            </ol>
+          </div>
+          <div class="arch-lane">
+            <p class="arch-lane-name">путь ответа</p>
+            <ol class="arch-flow">
+              <li class="node"><span class="node-kind">вход</span><b>Вопрос сотрудника</b><span class="node-sub">в&nbsp;CRM</span></li>
+              <li class="node"><span class="node-kind">поиск</span><b>Подходящие фрагменты</b><span class="node-sub">с&nbsp;оценкой релевантности</span></li>
+              <li class="node"><span class="node-kind">модель</span><b class="c-ai">Языковая модель</b><span class="node-sub">собирает ответ</span></li>
+              <li class="node"><span class="node-kind">выход</span><b>Ответ со&nbsp;ссылками</b><span class="node-sub">источник виден</span></li>
+            </ol>
+          </div>
+          <div class="arch-lane">
+            <p class="arch-lane-name">путь документа</p>
+            <ol class="arch-flow">
+              <li class="node"><span class="node-kind">вход</span><b>Скан или фото</b><span class="node-sub">входящий документ</span></li>
+              <li class="node"><span class="node-kind">распознавание</span><b class="c-ai">Поля и&nbsp;уверенность</b><span class="node-sub">OCR + LLM</span></li>
+              <li class="node"><span class="node-kind">контроль</span><b class="c-human">Проверка сотрудником</b><span class="node-sub">если уверенность низкая</span></li>
+              <li class="node"><span class="node-kind">выход</span><b>Карточка в&nbsp;CRM</b><span class="node-sub">без&nbsp;ручного ввода</span></li>
+            </ol>
+          </div>
+          <figcaption><span>AI-шаг</span><span class="k-human">решение за&nbsp;человеком</span><em>Общая схема подхода, не&nbsp;описание реальной системы.</em></figcaption>
+        </figure>
       </article>
 
       <article class="shell case" id="sheremetyevo" aria-labelledby="sheremetyevo-title">
