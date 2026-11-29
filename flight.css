@@ -1,0 +1,101 @@
+/* Первый экран со сценой. Без класса .fly (нет JS, WebGL или анимация отключена) вместо неё фото терминала. */
+.fl-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; grid-template-rows: 1fr auto; align-items: center; min-height: calc(100svh - 3.8rem); padding-inline: max(var(--gutter), 50% - 37rem); border-bottom: 1px solid var(--line); }
+.fl-stage { display: none; }
+.fl-photo { order: 2; width: 100%; max-height: 70vh; object-fit: cover; border-radius: var(--radius); }
+.fl-copy { padding-block: 2rem; }
+.fl-copy h1 { font-size: clamp(2.3rem, 4vw, 3.8rem); line-height: 1.04; letter-spacing: -.04em; text-wrap: balance; }
+.fl-kind { margin-bottom: .9rem; color: var(--accent); font-size: 1.1rem; font-weight: 600; }
+.fl-text { max-width: 40ch; margin-top: 1rem; color: #cfd2cb; font-size: 1.1rem; text-wrap: pretty; }
+.fl-copy, .fl-cap { text-shadow: 0 0 .35rem var(--bg), 0 0 1rem var(--bg); }
+.fl-copy .btn, .fl-cap .btn { text-shadow: none; }
+.fl-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: 1.4rem; }
+.fl-row .btn-ghost { background: var(--bg); cursor: pointer; }
+.fly .fl-photo { display: none; }
+.fly .fl-stage { display: block; position: absolute; inset: 0; }
+.fly .fl-copy { position: relative; }
+#fl-gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.fl-bar { display: none; }
+.fly .fl-bar { position: relative; grid-column: 1 / -1; display: flex; align-items: center; gap: 1.5rem; }
+.fl-tabs { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
+.fl-tab { display: flex; flex-direction: column; justify-content: flex-start; position: relative; padding: 1rem 1rem 1.2rem 0; border: 0; background: none; text-align: left; color: var(--muted); cursor: pointer; }
+.fl-tab b { display: block; font-weight: 700; }
+.fl-tab span { display: block; font-size: .92rem; line-height: 1.35; }
+.fl-tab:hover, .fl-tab[aria-pressed="true"] { color: var(--text); }
+.fl-tab[aria-pressed="true"]::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--accent); transform: scaleX(var(--p, 1)); transform-origin: 0 50%; }
+.fl-launch { padding: .4rem 0; border: 0; border-bottom: 1px solid var(--line-strong); background: none; white-space: nowrap; cursor: pointer; }
+.fl-side { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; }
+.fl-pause { min-width: 6.2rem; color: var(--muted); text-align: left; border-color: transparent; }
+.fl-launch:hover { color: var(--accent); border-color: currentColor; }
+
+/* Окно пролёта */
+.fl-open { overflow: hidden; }
+.fl-dialog { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden auto; overscroll-behavior: contain; background: var(--bg); color: var(--text); }
+.fl-dialog:focus { outline: none; }
+.fl-dialog::backdrop { background: var(--bg); }
+.fl { position: relative; height: 905vh; }
+.fl-view { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+.fl-cap { position: absolute; left: max(var(--gutter), 50% - 37rem); top: 50%; width: min(29rem, 36vw); transform: translateY(-50%); opacity: 0; visibility: hidden; }
+.fl-cap h2 { font-size: clamp(1.9rem, 3.2vw, 3rem); line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+.fl-picked { min-height: 1.6em; margin-top: 1rem; font-weight: 500; }
+.fl-hint { position: absolute; left: 50%; bottom: 1.1rem; transform: translateX(-50%); color: var(--muted); font-size: .9rem; transition: opacity .3s; }
+.fl-close { position: absolute; right: max(var(--gutter), 50% - 37rem); top: 1rem; min-height: 2.6rem; padding: 0 1.1rem; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--bg); cursor: pointer; }
+.fl-close:hover { border-color: var(--muted); }
+.fl-chapters { display: flex; gap: 1.2rem; position: absolute; right: max(var(--gutter), 50% - 37rem); bottom: 1rem; padding-left: .6rem; border-radius: 6px; background: var(--bg); font-size: .9rem; }
+.fl-chapters button { padding: .4rem 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); cursor: pointer; }
+.fl-chapters button:hover, .fl-chapters button[aria-current="true"] { color: var(--text); }
+.fl-chapters button[aria-current="true"] { border-color: var(--accent); }
+
+/* Интерфейсы поверх экрана терминала и карточки ответа */
+.fl-kiosk, .fl-answer { display: flex; flex-direction: column; position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #0c0e0d; opacity: 0; visibility: hidden; }
+.fl-kiosk { width: 360px; height: 610px; gap: 14px; padding: 26px 24px; }
+.fl-kiosk h3 { font-size: 27px; line-height: 1.1; }
+.fl-kiosk p { color: var(--muted); }
+.fl-kiosk .list { display: grid; gap: 10px; margin-top: 6px; }
+.fl-trip { display: grid; grid-template-columns: auto 1fr; gap: 0 14px; padding: 13px 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); text-align: left; cursor: pointer; }
+.fl-trip:hover { border-color: var(--accent); }
+.fl-trip time { grid-row: span 2; align-self: center; font: 500 21px/1 var(--mono); color: var(--accent); }
+.fl-trip span { color: var(--muted); font-size: 14px; }
+.fl-kiosk dl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px; }
+.fl-kiosk dt { color: var(--muted); font-size: 14px; }
+.fl-kiosk dd { font: 500 23px/1.2 var(--mono); }
+.fl-kiosk .go { margin-top: auto; min-height: 52px; border: 0; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 700; cursor: pointer; }
+.fl-kiosk .go.ghost { background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); }
+.fl-kiosk small, .fl-answer small { color: var(--muted); font-size: 13px; }
+.fl-answer { width: 420px; height: 400px; gap: 12px; padding: 20px 22px; }
+.fl-answer .asks { display: flex; gap: 8px; }
+.fl-answer .asks button { padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 99px; background: none; font-size: 15px; cursor: pointer; }
+.fl-answer .asks button:hover { border-color: var(--muted); }
+.fl-answer .asks button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.fl-answer .reply { flex: 1; transition: opacity .2s; }
+.fl-answer .reply.wait { opacity: .25; }
+.fl-answer h3 { margin: 4px 0 8px; font-size: 22px; line-height: 1.15; }
+.fl-answer p { font-size: 16px; line-height: 1.4; }
+.fl-answer blockquote { margin: 14px 0 0; padding-left: 12px; border-left: 2px solid var(--accent); color: var(--muted); font-size: 15px; line-height: 1.4; }
+.fl-answer cite { display: block; margin-bottom: 3px; color: var(--accent); font-style: normal; }
+.fl-answer mark { background: var(--accent-soft); color: var(--text); }
+
+@media (max-width: 52rem) {
+  .fl-hero { grid-template-columns: 1fr; align-items: end; gap: 0; }
+  .fly .fl-bar { margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) .3rem; background: var(--bg); }
+  .fl-tabs { display: flex; justify-content: space-between; }
+  .fl-tab { min-height: 2.8rem; padding: .7rem 0; font-size: .92rem; }
+  .fl-tab span, .fl-see { display: none; }
+  .fly .fl-bar { flex-wrap: wrap; gap: 0 1rem; }
+  .fl-tabs { flex: 1 0 100%; }
+  .fl-side { flex: 1; flex-direction: row; justify-content: space-between; }
+  .fl-pause { min-width: 0; }
+  .fl-launch { min-height: 2.6rem; margin-bottom: .4rem; }
+  .fl-photo { order: 0; max-height: 45vh; margin-top: 1.5rem; }
+  .fl-copy h1 { font-size: clamp(2rem, 9vw, 3rem); }
+  .fly .fl-copy { margin-inline: calc(-1 * var(--gutter)); padding: 2.5rem var(--gutter) 1rem; background: linear-gradient(transparent, var(--bg) 2.5rem); }
+  .fl-cap h2 { font-size: clamp(1.7rem, 7.5vw, 2.4rem); }
+  .fl-kind { margin-bottom: .4rem; }
+  .fl-text { margin-top: .6rem; font-size: 1rem; }
+  .fl-row { margin-top: .9rem; }
+  .fl { height: 780vh; }
+  .fl-cap { top: auto; bottom: 0; left: 0; right: 0; width: auto; padding: 2.5rem var(--gutter) 3.6rem; transform: none; background: linear-gradient(transparent, var(--bg) 2.5rem); }
+  .fl-hint { bottom: 3.4rem; }
+  .fl-close { top: .6rem; }
+  .fl-chapters { left: var(--gutter); bottom: .5rem; justify-content: space-between; padding: 0; }
+}
