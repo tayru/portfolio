@@ -68,6 +68,19 @@ p, li, dd { text-wrap: pretty; }
 .btn-small { min-height: 2.25rem; padding: .35rem .9rem; font-size: .92rem; }
 
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.detail-link { text-decoration-color: currentColor; }
+
+/* Страницы услуг и разборы проектов */
+.detail-page { max-width: 54rem; }
+.detail-breadcrumb { margin-bottom: 1.25rem; color: var(--muted); font-size: .95rem; }
+.detail-page h1 { max-width: 24ch; font-size: clamp(2rem, 5.5vw, 3.8rem); line-height: 1.08; }
+.detail-lead { max-width: 60ch; margin-top: 1rem; color: var(--muted); font-size: 1.15rem; }
+.detail-section { margin-top: clamp(2rem, 5vw, 3.75rem); }
+.detail-section h2 { margin-bottom: .85rem; font-size: clamp(1.4rem, 3.4vw, 2rem); line-height: 1.2; }
+.detail-section > p { max-width: 68ch; }
+.detail-section > p + p { margin-top: .8rem; }
+.detail-example { margin-top: .85rem; padding: clamp(1rem, 4vw, 1.5rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.detail-example p + p { margin-top: .55rem; }
 
 /* Блоки */
 .block { padding-block: clamp(3.5rem, 7vw, 6rem) 0; }
