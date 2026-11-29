@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261129-21">
+  <link rel="stylesheet" href="style.css?v=20261129-22">
   <script src="contact.js?v=1" defer></script>
   <!-- shared-assets:end -->
   <link rel="stylesheet" href="flight.css?v=20261129-20">
@@ -113,19 +113,18 @@
 
       <article class="shell case" id="technostar" aria-labelledby="technostar-title">
         <header class="case-head">
-          <p class="case-meta">Техностар, текущий проект, fullstack</p>
-          <h3 id="technostar-title">Внутренняя CRM с&nbsp;поиском по&nbsp;базе знаний и&nbsp;распознаванием документов</h3>
+          <p class="case-meta">Текущий проект · Fullstack</p>
+          <h3 id="technostar-title">Внутренняя CRM Техностара</h3>
         </header>
         <div class="case-grid">
           <div class="case-copy">
-            <p>Разрабатываю веб-клиент CRM на&nbsp;React и&nbsp;TypeScript, работаю с&nbsp;бэкендом на&nbsp;PHP (Yii2) и&nbsp;разворачиваю сервисы CRM.</p>
-            <p><a class="detail-link" href="cases/technostar/">Читать кейс Техностара</a></p>
-            <dl class="case-points">
-              <div><dt>Поиск по&nbsp;вики</dt><dd>Сотрудник задаёт вопрос обычными словами. Система находит подходящие фрагменты во&nbsp;внутренней базе знаний и&nbsp;собирает ответ со&nbsp;ссылкой на&nbsp;источник.</dd></div>
-              <div><dt>Распознавание документов</dt><dd>Сканы и&nbsp;фотографии документов превращаются в&nbsp;поля карточки. Сотрудник проверяет их, а&nbsp;не&nbsp;набирает.</dd></div>
-              <div><dt>Телефония и&nbsp;оценка звонков</dt><dd>Подключаю SIP-&#8288;телефонию и&nbsp;оценку звонков языковой моделью.</dd></div>
-            </dl>
+            <p>Разрабатываю веб-клиент на&nbsp;React и&nbsp;TypeScript, работаю с&nbsp;бэкендом на&nbsp;PHP (Yii2). Разворачиваю приложение и&nbsp;его сервисы.</p>
             <ul class="stack" aria-label="Стек"><li>React</li><li>TypeScript</li><li>PHP</li><li>Yii2</li><li>Node.js</li><li>Python</li></ul>
+            <dl class="case-points">
+              <div><dt>Поиск по&nbsp;вики (RAG)</dt><dd>Сотрудник задаёт вопрос обычными словами. Система ищет по&nbsp;внутренней базе знаний и&nbsp;собирает ответ со&nbsp;ссылкой на&nbsp;источник.</dd></div>
+              <div><dt>Распознавание документов (OCR)</dt><dd>Микросервис извлекает данные из&nbsp;сканов и&nbsp;фото в&nbsp;поля карточки. Сомнительные значения сотрудник сверяет с&nbsp;оригиналом.</dd></div>
+              <div><dt>Телефония и&nbsp;оценка звонков</dt><dd>Интегрирую и&nbsp;разворачиваю SIP-&#8288;телефонию. Для оценки звонков подключаю языковую модель.</dd></div>
+            </dl>
           </div>
 
           <div class="demo" id="rag-demo">
@@ -140,7 +139,12 @@
             <div data-ts-panel="rag">
               <p class="demo-label" id="rag-label">Выберите вопрос сотрудника</p>
               <div class="chips" role="group" aria-labelledby="rag-label" data-rag-questions></div>
-              <div class="rag-result" data-rag-result aria-live="polite"></div>
+              <div class="rag-result" data-rag-result aria-live="polite">
+                <noscript>
+                  <p class="rag-answer">Как оформить возврат товара от клиента? Создайте обращение с типом «Возврат» в карточке клиента и приложите фото товара.</p>
+                  <p class="rag-fragment">Источник — раздел «Возвраты» инструкции отдела продаж. Данные вымышлены.</p>
+                </noscript>
+              </div>
             </div>
 
             <div data-ts-panel="ocr" hidden>
@@ -159,35 +163,38 @@
           </div>
         </div>
 
-        <figure class="arch" aria-label="Схема: как устроены поиск по базе знаний и распознавание документов">
-          <div class="arch-lane">
-            <p class="arch-lane-name">путь индексации</p>
-            <ol class="arch-flow">
-              <li class="node"><span class="node-kind">источник</span><b>Вики и&nbsp;регламенты</b><span class="node-sub">документы компании</span></li>
-              <li class="node"><span class="node-kind">подготовка</span><b>Нарезка на&nbsp;фрагменты</b><span class="node-sub">с&nbsp;привязкой к&nbsp;разделу</span></li>
-              <li class="node"><span class="node-kind">хранилище</span><b class="c-ai">Векторный индекс</b><span class="node-sub">поиск по&nbsp;смыслу</span></li>
-            </ol>
-          </div>
-          <div class="arch-lane">
-            <p class="arch-lane-name">путь ответа</p>
-            <ol class="arch-flow">
-              <li class="node"><span class="node-kind">вход</span><b>Вопрос сотрудника</b><span class="node-sub">в&nbsp;CRM</span></li>
-              <li class="node"><span class="node-kind">поиск</span><b>Подходящие фрагменты</b><span class="node-sub">с&nbsp;оценкой релевантности</span></li>
-              <li class="node"><span class="node-kind">модель</span><b class="c-ai">Языковая модель</b><span class="node-sub">собирает ответ</span></li>
-              <li class="node"><span class="node-kind">выход</span><b>Ответ со&nbsp;ссылками</b><span class="node-sub">источник виден</span></li>
-            </ol>
-          </div>
-          <div class="arch-lane">
-            <p class="arch-lane-name">путь документа</p>
-            <ol class="arch-flow">
-              <li class="node"><span class="node-kind">вход</span><b>Скан или фото</b><span class="node-sub">входящий документ</span></li>
-              <li class="node"><span class="node-kind">распознавание</span><b class="c-ai">Поля и&nbsp;уверенность</b><span class="node-sub">OCR + LLM</span></li>
-              <li class="node"><span class="node-kind">контроль</span><b class="c-human">Проверка сотрудником</b><span class="node-sub">если уверенность низкая</span></li>
-              <li class="node"><span class="node-kind">выход</span><b>Карточка в&nbsp;CRM</b><span class="node-sub">без&nbsp;ручного ввода</span></li>
-            </ol>
-          </div>
-          <figcaption><span>AI-шаг</span><span class="k-human">решение за&nbsp;человеком</span><em>Общая схема подхода, не&nbsp;описание реальной системы.</em></figcaption>
-        </figure>
+        <details class="more technostar-architecture">
+          <summary>Схема работы вики и OCR</summary>
+          <figure class="arch" aria-label="Схема: как устроены поиск по базе знаний и распознавание документов">
+            <div class="arch-lane">
+              <p class="arch-lane-name">путь индексации</p>
+              <ol class="arch-flow">
+                <li class="node"><span class="node-kind">источник</span><b>Вики и&nbsp;регламенты</b><span class="node-sub">документы компании</span></li>
+                <li class="node"><span class="node-kind">подготовка</span><b>Нарезка на&nbsp;фрагменты</b><span class="node-sub">с&nbsp;привязкой к&nbsp;разделу</span></li>
+                <li class="node"><span class="node-kind">хранилище</span><b class="c-ai">Векторный индекс</b><span class="node-sub">поиск по&nbsp;смыслу</span></li>
+              </ol>
+            </div>
+            <div class="arch-lane">
+              <p class="arch-lane-name">путь ответа</p>
+              <ol class="arch-flow">
+                <li class="node"><span class="node-kind">вход</span><b>Вопрос сотрудника</b><span class="node-sub">в&nbsp;CRM</span></li>
+                <li class="node"><span class="node-kind">поиск</span><b>Подходящие фрагменты</b><span class="node-sub">с&nbsp;оценкой релевантности</span></li>
+                <li class="node"><span class="node-kind">модель</span><b class="c-ai">Языковая модель</b><span class="node-sub">собирает ответ</span></li>
+                <li class="node"><span class="node-kind">выход</span><b>Ответ со&nbsp;ссылками</b><span class="node-sub">источник виден</span></li>
+              </ol>
+            </div>
+            <div class="arch-lane">
+              <p class="arch-lane-name">путь документа</p>
+              <ol class="arch-flow">
+                <li class="node"><span class="node-kind">вход</span><b>Скан или фото</b><span class="node-sub">входящий документ</span></li>
+                <li class="node"><span class="node-kind">распознавание</span><b class="c-ai">Поля и&nbsp;уверенность</b><span class="node-sub">OCR + LLM</span></li>
+                <li class="node"><span class="node-kind">контроль</span><b class="c-human">Проверка сотрудником</b><span class="node-sub">если уверенность низкая</span></li>
+                <li class="node"><span class="node-kind">выход</span><b>Карточка в&nbsp;CRM</b><span class="node-sub">без&nbsp;ручного ввода</span></li>
+              </ol>
+            </div>
+            <figcaption><span>AI-шаг</span><span class="k-human">решение за&nbsp;человеком</span><em>Общая схема подхода, не&nbsp;описание реальной системы.</em></figcaption>
+          </figure>
+        </details>
       </article>
 
       <article class="shell case" id="sheremetyevo" aria-labelledby="sheremetyevo-title">
@@ -402,7 +409,7 @@
       <div class="about-grid">
         <img class="portrait" src="assets/denis-portrait.webp" width="384" height="576" loading="lazy" alt="Денис Бруданин">
         <div class="about-copy">
-          <p>Я&nbsp;Денис Бруданин, fullstack-&#8288;разработчик и&nbsp;AI-&#8288;интегратор. Сейчас в&nbsp;Техностаре разрабатываю внутреннюю CRM. В&nbsp;«Нейро-сити» вёл проект терминала для&nbsp;Шереметьево и&nbsp;возглавлял фронтенд-&#8288;направление. Ещё делал CAD-&#8288;интерфейсы для&nbsp;геологов, билетную платформу и&nbsp;интернет-магазины.</p>
+          <p>Я&nbsp;Денис Бруданин, fullstack-&#8288;разработчик и&nbsp;AI-&#8288;интегратор. В&nbsp;«Нейро-сити» вёл проект терминала для&nbsp;Шереметьево и&nbsp;возглавлял фронтенд-&#8288;направление. Ещё делал CAD-&#8288;интерфейсы для&nbsp;геологов, билетную платформу и&nbsp;интернет-магазины.</p>
           <dl class="about-facts">
             <div><dt>Интерфейсы</dt><dd>React, TypeScript, Next.js, Electron</dd></div>
             <div><dt>Сервер и&nbsp;интеграции</dt><dd>PHP, Node.js, Python, API, SIP-&#8288;телефония</dd></div>
@@ -471,7 +478,6 @@
         <article class="fl-cap" data-from="1.195" data-to="3">
           <p class="fl-kind">Сейчас Техностар</p>
           <h2>CRM и поиск по базе знаний</h2>
-          <p class="fl-text">Разрабатываю внутреннюю CRM и встраиваю в неё поиск по вики и распознавание документов.</p>
           <p class="fl-text">Спросите базу знаний.</p>
           <div class="fl-row"><a class="btn" href="https://t.me/taykit">Обсудить задачу</a><a class="btn btn-ghost" id="fl-case" href="#technostar">Кейс Техностара</a></div>
         </article>

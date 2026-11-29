@@ -34,13 +34,6 @@ const pages = [
     description: 'Поиск по корпоративной базе знаний с RAG, распознавание документов для CRM и оценка звонков с LLM. Работаю с командами из Воронежа и Москвы.',
     service: 'Внедрение ИИ в бизнес',
   },
-  {
-    path: 'cases/technostar/',
-    source: 'technostar',
-    title: 'Кейс Техностара — внутренняя CRM, SIP, RAG и OCR',
-    description: 'Моя работа над CRM Техностара: веб-клиент на React и TypeScript, бэкенд на PHP (Yii2), RAG-вики, OCR, SIP-телефония и оценка звонков.',
-    headline: 'Техностар — внутренняя CRM и ИИ-интеграции',
-  },
 ];
 
 const escapeHtml = value => value.replace(/[&<">]/g, char => ({
@@ -68,12 +61,6 @@ function metadata(page) {
       provider: author, areaServed: cities.map(name => ({ '@type': 'City', name })),
     };
   }
-  if (page.headline) {
-    entity = {
-      '@type': 'Article', url, mainEntityOfPage: url, headline: page.headline,
-      description: page.description, inLanguage: 'ru', author,
-    };
-  }
   const schema = JSON.stringify({ '@context': 'https://schema.org', ...entity }, null, 2).replace(/</g, '\\u003c');
   const title = escapeHtml(page.title);
   const description = escapeHtml(page.description);
@@ -81,7 +68,7 @@ function metadata(page) {
     '  <title>' + title + '</title>',
     '  <meta name="description" content="' + description + '">',
     '  <link rel="canonical" href="' + url + '">',
-    '  <meta property="og:type" content="' + (page.headline ? 'article' : 'website') + '">',
+    '  <meta property="og:type" content="website">',
     '  <meta property="og:title" content="' + title + '">',
     '  <meta property="og:description" content="' + description + '">',
     '  <meta property="og:locale" content="ru_RU">',
