@@ -14,11 +14,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261129-18">
-  <link rel="stylesheet" href="flight.css?v=20261129-18">
+  <link rel="stylesheet" href="style.css?v=20261129-20">
+  <link rel="stylesheet" href="flight.css?v=20261129-20">
   <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("fly");</script>
-  <script src="demos.js?v=20261129-18" defer></script>
-  <script src="flight.js?v=20261129-18" defer></script>
+  <script src="demos.js?v=20261129-20" defer></script>
+  <script src="flight.js?v=20261129-20" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,7 +48,7 @@
 
   <main id="main">
     <section class="fl-hero" id="fl-hero" aria-labelledby="hero-title">
-      <div class="fl-stage"><canvas id="fl-gl" aria-hidden="true"></canvas></div>
+      <div class="fl-stage" tabindex="0" role="group" aria-label="Объёмная модель проекта. Вращается стрелками"><canvas id="fl-gl" aria-hidden="true"></canvas><p class="fl-drag" aria-hidden="true">Модель можно покрутить</p></div>
       <img class="fl-photo" src="assets/terminal.webp" width="760" height="725" loading="lazy" alt="Пассажирский терминал: большие экраны, под центральным круглый">
       <div class="fl-copy">
         <p class="fl-kind">Денис Бруданин</p>
@@ -57,6 +57,7 @@
         <div class="fl-row">
           <a class="btn" href="https://t.me/taykit">Обсудить задачу</a>
           <a class="btn btn-ghost fl-see" href="#cases">Смотреть кейсы</a>
+          <a class="btn btn-ghost" href="resume.pdf?v=5" type="application/pdf" download>Скачать резюме (PDF)</a>
         </div>
       </div>
       <div class="fl-bar">

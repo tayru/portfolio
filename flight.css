@@ -13,10 +13,16 @@
 .fly .fl-photo { display: none; }
 .fly .fl-stage { display: block; position: absolute; inset: 0; }
 .fly .fl-copy { position: relative; }
+.fl-stage { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.fl-stage.is-grabbed { cursor: grabbing; }
+.fl-stage:focus-visible { outline-offset: -4px; }
+.fl-drag { position: absolute; top: 1.1rem; right: max(var(--gutter), 50% - 37rem); color: var(--muted); font-size: .92rem; pointer-events: none; transition: opacity .4s; }
+.fl-drag.is-off { opacity: 0; }
 #fl-gl { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 .fl-bar { display: none; }
 .fly .fl-bar { position: relative; grid-column: 1 / -1; display: flex; align-items: center; gap: 1.5rem; }
+.fly .fl-bar { background: linear-gradient(transparent, var(--bg) 1px); }
 .fl-tabs { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
 .fl-tab { display: flex; flex-direction: column; justify-content: flex-start; position: relative; padding: 1rem 1rem 1.2rem 0; border: 0; background: none; text-align: left; color: var(--muted); cursor: pointer; }
 .fl-tab b { display: block; font-weight: 700; }

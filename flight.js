@@ -330,7 +330,7 @@
   /* Шейдеры */
   const vs = `
     attribute vec4 a, b; attribute float seed;
-    uniform mat4 mvp; uniform vec4 pose[8]; uniform vec2 shift;
+    uniform mat4 mvp; uniform vec4 pose[8]; uniform vec2 shift, face, area, cursor; uniform float hover;
     uniform float t, time, dpr, fly, stagger, fade, unit, reach, pulse, pulseOn, veil; uniform mediump float halo;
     varying float g, al;
     vec3 place(vec4 q) {
@@ -351,9 +351,16 @@
       float w = gl_Position.w;
       gl_Position.xy += shift * w;
       g = mix(glow(a), glow(b), k) + f * min(fly, .4) * .5;
+      if (hover > .01 && w > .05) {
+        vec2 off = gl_Position.xy / w * area - cursor; float m = length(off), near = hover * exp(-m * m / (5200. * unit * unit));
+        vec2 dir = off / max(m, 1.);
+        off += (dir * (5. + 15. * seed) + vec2(-dir.y, dir.x) * 7. * sin(time * 2. + ph)) * unit * near;
+        gl_Position.xy = (off + cursor) / area * w;
+        g += near * .5;
+      }
       float hit = pulseOn * step(.8, glow(b)) * exp(-pow((p.x - pulse) * 5., 2.));
       g += hit * 1.3;
-      float back = mix(1., .14 + .86 * smoothstep(-.35, .55, p.z), fade);
+      float back = mix(1., .14 + .86 * smoothstep(-.35, .55, dot(p.xz, face)), fade);
       g *= mix(1., back, .7);
       al = back * smoothstep(.04, .3, w) * clamp(1.35 - w * .14 / reach, .22, 1.);
       al *= mix(1., .07 + .93 * smoothstep(-.3, -.1, gl_Position.x / max(w, .05)), veil);
@@ -376,7 +383,7 @@
   const stops = [buffer(terminal)], cloudBuf = buffer(cloud);
   const seeds = buffer(Float32Array.from({ length: N }, rnd)), pickBuf = gl.createBuffer(); let pickCount = 0;
   const bind = (name, buf, n) => { const l = gl.getAttribLocation(prog, name); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 0, 0); };
-  const U = {}; for (const n of ["mvp", "pose", "shift", "t", "time", "dpr", "fly", "stagger", "fade", "unit", "halo", "reach", "pulse", "pulseOn", "veil"]) U[n] = gl.getUniformLocation(prog, n);
+  const U = {}; for (const n of ["mvp", "pose", "shift", "t", "time", "dpr", "fly", "stagger", "fade", "unit", "halo", "reach", "pulse", "pulseOn", "veil", "face", "area", "cursor", "hover"]) U[n] = gl.getUniformLocation(prog, n);
 
   let rowSeeds, riseSeeds;
 
@@ -590,18 +597,72 @@
   }
   function tick(dt) {
     if (!auto || document.hidden) return;
-    if (!held && !bar.querySelector(":focus-visible")) hTime += dt;
+    if (!held && !orbit.grab && !bar.querySelector(":focus-visible")) hTime += dt;
     heroTabs[hTo].style.setProperty("--p", Math.min(hTime / HOLD, 1));
     if (hTime >= HOLD) choose((hTo + 1) % CASES.length);
   }
   pause.addEventListener("click", () => setAuto(!auto));
   bar.addEventListener("pointerenter", e => { held = e.pointerType === "mouse"; });
   bar.addEventListener("pointerleave", () => { held = 0; });
+
+  // Модель крутится мышью, пальцем или стрелками. Двойной щелчок возвращает исходный вид.
+  const stage = hero.querySelector(".fl-stage"), tip = hero.querySelector(".fl-drag");
+  const orbit = { yaw: 0, pitch: 0, vy: 0, vp: 0, grab: null, home: false };
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0 };
+  function turnHome() { orbit.home = true; orbit.vy = orbit.vp = 0; orbit.yaw -= TAU * Math.round(orbit.yaw / TAU); }
+  function turned() { orbit.home = false; hTime = 0; tip.classList.add("is-off"); }
+  function track(e) {
+    const r = hero.getBoundingClientRect();
+    pointer.tx = e.clientX - r.left - W / 2; pointer.ty = H / 2 - (e.clientY - r.top);
+    if (pointer.on < .02) { pointer.x = pointer.tx; pointer.y = pointer.ty; }
+  }
+  hero.addEventListener("pointermove", e => {
+    if (flying || e.pointerType !== "mouse") return;
+    track(e); pointer.want = e.target.closest(".fl-copy a, .fl-bar") ? 0 : 1;
+  });
+  hero.addEventListener("pointerleave", () => { pointer.want = 0; });
+  stage.addEventListener("pointerdown", e => {
+    if (flying || e.button || !e.isPrimary) return;
+    orbit.grab = [e.clientX, e.clientY]; orbit.vy = orbit.vp = 0; stage.setPointerCapture(e.pointerId); stage.classList.add("is-grabbed");
+    track(e); pointer.want = 1;
+  });
+  stage.addEventListener("pointermove", e => {
+    if (!orbit.grab || !e.isPrimary) return;
+    const dx = e.clientX - orbit.grab[0], dy = e.clientY - orbit.grab[1];
+    if (!dx && !dy) return;
+    orbit.grab = [e.clientX, e.clientY]; track(e); turned();
+    orbit.vy = -dx * .007; orbit.vp = dy * .0035; orbit.yaw += orbit.vy; orbit.pitch += orbit.vp;
+  });
+  for (const ev of ["pointerup", "pointercancel"]) stage.addEventListener(ev, e => {
+    if (!orbit.grab) return;
+    orbit.grab = null; stage.classList.remove("is-grabbed"); hTime = 0;
+    if (e.pointerType !== "mouse") pointer.want = 0;
+  });
+  stage.addEventListener("dblclick", turnHome);
+  stage.addEventListener("keydown", e => {
+    const step = { ArrowLeft: [.035, 0], ArrowRight: [-.035, 0], ArrowUp: [0, .03], ArrowDown: [0, -.03] }[e.key];
+    if (!step) return;
+    e.preventDefault(); turned(); orbit.vy = step[0]; orbit.vp = step[1];
+  });
+  function turn(dt) {
+    const slow = Math.exp(-dt / 260);
+    if (!orbit.grab) {
+      orbit.yaw += orbit.vy; orbit.pitch += orbit.vp; orbit.vy *= slow; orbit.vp *= slow;
+      if (orbit.home) { const b = Math.exp(-dt / 220); orbit.yaw *= b; orbit.pitch *= b; }
+    }
+    const d = sub(cam.eye, cam.tgt), r = Math.hypot(...d), tilt = Math.asin(d[1] / r), a = Math.atan2(d[0], d[2]) + orbit.yaw;
+    const up = clamp(tilt + orbit.pitch, -.35, Math.max(.95, tilt)); orbit.pitch = up - tilt;
+    const far = r * (1 + .22 * Math.abs(orbit.pitch) + .1 * (1 - Math.cos(orbit.yaw)));
+    cam.eye = [cam.tgt[0] + far * Math.cos(up) * Math.sin(a), cam.tgt[1] + far * Math.sin(up), cam.tgt[2] + far * Math.cos(up) * Math.cos(a)];
+    const q = 1 - Math.exp(-dt / 70);
+    pointer.x += (pointer.tx - pointer.x) * q; pointer.y += (pointer.ty - pointer.y) * q; pointer.on += (pointer.want - pointer.on) * q;
+  }
   (window.requestIdleCallback || (g => setTimeout(g, 1500)))(() => setTimeout(prepare, 2600));
   function choose(n) {
     hTime = 0; heroTabs[hTo].style.removeProperty("--p");
     if (n === hTo) return;
     prepare();
+    turnHome();
     hFrom = hTo; hTo = n; hAt = performance.now();
     heroTabs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
   }
@@ -620,6 +681,7 @@
       launch.disabled = false; launch.textContent = launchText;
       flying = true; cur = 0; leanTo = 0; target = null;
       choose(1); hFrom = 1; hAt = -1e6; hCam = null;
+      orbit.yaw = orbit.pitch = orbit.vy = orbit.vp = 0; orbit.grab = null; pointer.want = pointer.on = 0;
       root.classList.add("fl-open");
       view.prepend(canvas); dialog.showModal(); dialog.scrollTop = 0; dialog.focus({ preventScroll: true });
       history.pushState({ flight: true }, "");
@@ -668,6 +730,7 @@
       const idle = 1 - ss(.02, .06, p), a = Math.sin(now * .00035) * .3 * idle, [ex, ey, ez] = cam.eye, z = ez * (1 - .16 * lean * idle);
       cam.eye = [ex * Math.cos(a) + z * Math.sin(a), ey, z * Math.cos(a) - ex * Math.sin(a)];
     }
+    if (!flying) turn(dt);
     const eye = [cam.eye[0] + mx * .35 * calm, cam.eye[1] - my * .22 * calm, cam.eye[2]];
     M = matrix(eye, cam.tgt, W / H);
     const s = stageAt(p), i = Math.min(Math.floor(s), 3), t = s - i, intro = clamp((now - born) / 2100);
@@ -679,6 +742,8 @@
     bind("b", still ? heroStop(hTo) : stops[i + 1], 4);
     bind("seed", opening || still || i === 0 ? seeds : i === 3 ? riseSeeds : rowSeeds, 1);
     gl.uniformMatrix4fv(U.mvp, false, M); gl.uniform4fv(U.pose, poses); gl.uniform2f(U.shift, cam.ox, cam.oy);
+    gl.uniform2f(U.face, flying ? 0 : Math.sin(orbit.yaw), flying ? 1 : Math.cos(orbit.yaw)); gl.uniform2f(U.area, W / 2, H / 2);
+    gl.uniform2f(U.cursor, pointer.x, pointer.y); gl.uniform1f(U.hover, flying ? 0 : pointer.on);
     gl.uniform1f(U.t, opening ? intro : still ? hk : t); gl.uniform1f(U.time, sec); gl.uniform1f(U.dpr, dpr); gl.uniform1f(U.veil, W > 832 ? ss(1.18, 1.215, p) : 0); gl.uniform1f(U.unit, H / 800); const asked = (now - askedAt) / 750, replay = asked < 1;
     gl.uniform1f(U.pulse, still ? -1.9 + (now % 4600) / 1500 * 2.9 : replay ? -1.7 + asked * 2.6 : -1.9 + 2.9 * clamp((p - 1.11) / .095)); gl.uniform1f(U.pulseOn, still ? (hTo === 0 && hk === 1 && !opening && now % 4600 < 1500 ? 1 : 0) : s > 3.9 && (replay || p < 1.215) ? 1 : 0);
     gl.uniform1f(U.reach, W / H < .85 ? 1.7 : still && hTo !== 1 ? 1.3 : 1);
